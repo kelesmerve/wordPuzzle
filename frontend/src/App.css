@@ -1,0 +1,240 @@
+/* Genel Uygulama Stilleri */
+.App {
+  text-align: center;
+  background-color: #f4f7ff; /* Hafif mavi-gri arkaplan */
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #333;
+  font-family: 'Arial', sans-serif;
+}
+
+h1 {
+  color: #2c3e50;
+  margin-bottom: 20px;
+  font-size: 3em; /* Başlığı büyütelim */
+}
+
+/* Yeni Oyun Butonu */
+.new-game-btn {
+  padding: 12px 25px;
+  margin-bottom: 25px;
+  font-size: 1.1em;
+  background-color: #3498db; /* Mavi */
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+.new-game-btn:hover {
+  background-color: #2980b9;
+  transform: translateY(-2px);
+}
+.new-game-btn:disabled {
+  background-color: #bdc3c7;
+  cursor: not-allowed;
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+/* Hata ve Yükleme Mesajları */
+.loading, .error {
+  font-size: 1.2em;
+  margin-top: 30px;
+  padding: 15px 30px;
+  border-radius: 10px;
+  background-color: #ffe0b2; /* Hafif turuncu */
+  color: #e65100; /* Koyu turuncu */
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+.error {
+  background-color: #ffcdd2; /* Açık kırmızı */
+  color: #c62828; /* Koyu kırmızı */
+}
+
+/* Oyun Tahtası Alanı */
+.game-board-container {
+  position: relative;
+  width: 600px; /* Sabit genişlik */
+  height: 600px; /* Sabit yükseklik */
+  margin: 30px auto;
+  /* SVG ve Düğümlerin üst üste binmesi için relative şart */
+  /* Gözlemleyebilmek için kenarlık ekleyelim: */
+  border: 1px dashed #ccc; 
+  border-radius: 15px;
+}
+
+/* SVG Çizim Alanı (Kenarlar için) */
+.edges-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1; /* Düğümlerin altında kalsın */
+  pointer-events: none; /* SVG'nin kendisine değil içindeki çizgilere tıklansın */
+}
+
+/* Kenar Çizgisi */
+.edge-line {
+  stroke: #7f8c8d; /* Koyu gri */
+  stroke-width: 3;
+  pointer-events: auto; /* Çizgi etkileşime açık olsun */
+  transition: stroke 0.3s ease, stroke-width 0.3s ease;
+}
+.edge-line:hover {
+  stroke: #3498db; /* Mavi */
+  stroke-width: 5;
+  cursor: help;
+}
+
+/* Kenar Üzerindeki Puan Kutusu */
+.score-badge-container {
+  pointer-events: auto;
+  cursor: help;
+}
+.score-badge-rect {
+  fill: #34495e; /* Koyu lacivert */
+  rx: 8; /* Köşe yuvarlama */
+  transition: fill 0.3s ease;
+}
+.score-badge-text {
+  fill: white;
+  font-weight: bold;
+  font-size: 14px;
+  dominant-baseline: middle;
+  text-anchor: middle;
+}
+.score-badge-container:hover .score-badge-rect {
+    fill: #3498db; /* Mavi */
+}
+
+
+/* Düğüm (Kelime Kutusu) */
+.graph-node {
+  position: absolute;
+  width: 100px; /* Biraz büyütelim */
+  height: 100px;
+  background-color: #ecf0f1; /* Açık gri */
+  border: 4px solid #bdc3c7; /* Orta gri */
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column; /* İçerik dikey hizalansın */
+  align-items: center;
+  justify-content: center;
+  z-index: 2; /* Çizgilerin üstünde */
+  transform: translate(-50%, -50%); /* Merkezi konumlama için */
+  box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+  transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.node-input {
+  width: 80%;
+  text-align: center;
+  font-size: 1.1em;
+  font-weight: bold;
+  border: none;
+  background: transparent;
+  text-transform: uppercase;
+  color: #2c3e50; /* Koyu metin */
+  padding: 5px 0;
+}
+.node-input:focus { outline: none; }
+.node-id-label {
+    position: absolute;
+    top: 5px; /* Düğümün içine taşıdık */
+    font-size: 11px;
+    color: #7f8c8d;
+}
+
+/* DURUM STİLLERİ */
+
+/* Sabit (Başlangıç) Düğüm */
+.graph-node.fixed-node {
+  background-color: #bdc3c7; /* Orta koyu gri */
+  border-color: #7f8c8d;
+  box-shadow: inset 0 0 15px rgba(0,0,0,0.2);
+}
+.graph-node.fixed-node .node-input {
+  color: #34495e; /* Koyu lacivert */
+  font-weight: 900;
+  cursor: default; /* Not-allowed yerine default */
+}
+.graph-node.fixed-node .node-id-label {
+    color: #34495e;
+}
+
+
+/* Doğru Tahmin (Yeşil) */
+.graph-node.correct-node {
+  background-color: #2ecc71; /* Yeşil */
+  border-color: #27ae60;
+  box-shadow: 0 0 20px rgba(46, 204, 113, 0.7);
+}
+.graph-node.correct-node .node-input {
+  color: white;
+  font-weight: bold;
+}
+.graph-node.correct-node .node-id-label { color: #ecf0f1; }
+
+/* Yanlış Tahmin (Kırmızı) */
+.graph-node.incorrect-node {
+  background-color: #e74c3c; /* Kırmızı */
+  border-color: #c0392b;
+  box-shadow: 0 0 15px rgba(231, 76, 60, 0.6);
+  animation: shake 0.4s ease-in-out; /* Hafif bir titreme */
+}
+.graph-node.incorrect-node .node-input {
+  color: white;
+  font-weight: bold;
+}
+.graph-node.incorrect-node .node-id-label { color: #ecf0f1; }
+
+/* Yanlış girince titreme efekti için animasyon */
+@keyframes shake {
+  0%, 100% { transform: translate(-50%, -50%) rotate(0deg); }
+  25% { transform: translate(-53%, -50%) rotate(-3deg); }
+  75% { transform: translate(-47%, -50%) rotate(3deg); }
+}
+
+
+/* Tooltip (İpucu Kutusu) */
+.tooltip-container {
+  position: absolute;
+  background-color: rgba(44, 62, 80, 0.98); /* Koyu lacivert, daha opak */
+  color: white;
+  padding: 12px 18px;
+  border-radius: 10px;
+  z-index: 100;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+  pointer-events: none; /* Tooltip fareyi engellemesin */
+  white-space: nowrap;
+  transform: translate(-50%, -120%); /* Farenin üstünde çıksın */
+  border: 1px solid rgba(255,255,255,0.2);
+}
+
+.tooltip-section { margin-bottom: 10px; }
+.tooltip-title { 
+    font-size: 0.9em; 
+    color: #bdc3c7; 
+    display: block; 
+    margin-bottom: 5px;
+    text-transform: uppercase;
+}
+
+/* Harf Rozetleri */
+.letter-badge {
+  display: inline-block;
+  padding: 4px 8px; /* Daha dolgun */
+  margin-right: 5px;
+  border-radius: 5px;
+  font-weight: bold;
+  font-size: 0.9em;
+  text-transform: uppercase;
+}
+.badge-exact { background-color: #27ae60; } /* Yeşil */
+.badge-partial { background-color: #f1c40f; color: #333;} /* Parlak Sarı, siyah yazı */
